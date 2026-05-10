@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>TraceCore - Engineering Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ═══ NAV ═══ -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <span class="logo-icon">
+            <img src="logo.png" alt="TraceCore Logo" />
+          </span>
+          <span>TraceCore</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#tech">Tech Stack</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#showcase">Showcase</a></li>
+          <li><a href="#future">Future</a></li>
+        </ul>
+        <a href="#download" class="nav-cta"
+          >Download <span class="arrow">↗</span></a
+        >
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ═══ HERO ═══ -->
+    <section id="hero">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-content">
+        <div class="hero-badge reveal-up" data-delay="0">
+          <span class="badge-dot"></span>
+          v2.0 · Python Desktop Application
+        </div>
+        <h1 class="hero-title reveal-up" data-delay="100">
+          <span class="title-line">Recover What</span>
+          <span class="title-line accent-line">Was Lost</span>
+        </h1>
+        <p class="hero-sub reveal-up" data-delay="200">
+          TraceCore is a native desktop data recovery application built in
+          Python —<br />
+          this is the complete engineering story behind building it.
+        </p>
+        <div class="hero-actions reveal-up" data-delay="300">
+          <a href="#how-it-works" class="btn-primary"
+            >Explore the Architecture</a
+          >
+          <a href="#journey" class="btn-ghost">Read the Journey</a>
+        </div>
+        <div class="hero-stats reveal-up" data-delay="400">
+          <div class="stat-pill">
+            <span class="stat-num" data-count="21">0</span>
+            <span class="stat-label">File Formats</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" data-count="3">0</span>
+            <span class="stat-label">Scan Engines</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" data-count="2">0</span>
+            <span class="stat-label">Scan Modes</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" data-count="100">0</span>
+            <span class="stat-label">% Read-Only</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ═══ INTRO ═══ -->
+    <section id="intro" class="section">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-text">
+            <div class="section-tag reveal-up">What Is TraceCore</div>
+            <h2 class="section-title reveal-up">
+              A Recovery Engine Built From First Principles
+            </h2>
+            <p class="body-text reveal-up">
+              TraceCore started as a question:
+              <em>if I delete a file, where does it actually go?</em>
+              The answer led deep into filesystem internals, raw disk sectors,
+              and the surprisingly recoverable nature of "deleted" data.
+            </p>
+            <p class="body-text reveal-up">
+              The result is a fully native PyQt6 desktop application that walks
+              filesystems, reads Windows Recycle Bin metadata structures, parses
+              NTFS Master File Tables, and carves files directly from raw disk
+              bytes — all in read-only mode to ensure source integrity.
+            </p>
+            <div class="tag-cloud reveal-up">
+              <span class="tag">Python 3</span>
+              <span class="tag">PyQt6</span>
+              <span class="tag">File Carving</span>
+              <span class="tag">NTFS MFT</span>
+              <span class="tag">Cross-Platform</span>
+              <span class="tag">PyInstaller</span>
+            </div>
+          </div>
+          <div class="intro-visual reveal-right">
+            <div class="terminal-window">
+              <div class="terminal-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="terminal-title">tracecore · scan output</span>
+              </div>
+              <div class="terminal-body" id="terminal-output">
+                <div class="term-line">
+                  <span class="term-prompt">$</span>
+                  <span class="term-cmd"
+                    >tracecore --mode deep --source /dev/sda</span
+                  >
+                </div>
+                <div class="term-line dim">Initializing scan engine...</div>
+                <div class="term-line">
+                  <span class="term-ok">[OK]</span> Drive detected: 500 GB NTFS
+                </div>
+                <div class="term-line">
+                  <span class="term-ok">[OK]</span> Scanning $RECYCLE.BIN...
+                </div>
+                <div class="term-line accent">
+                  Found: report_final_v2.pdf · 2.4 MB · Recycle Bin
+                </div>
+                <div class="term-line accent">
+                  Found: vacation_2023.jpg · 4.1 MB · Recycle Bin
+                </div>
+                <div class="term-line">
+                  <span class="term-ok">[OK]</span> Parsing $MFT records...
+                </div>
+                <div class="term-line dim">[MFT] 12,847 records scanned</div>
+                <div class="term-line accent">
+                  Found: project_backup.zip · 156 MB · NTFS deleted
+                </div>
+                <div class="term-line">
+                  <span class="term-ok">[OK]</span> Raw byte carving pass...
+                </div>
+                <div class="term-line blink-cursor">
+                  Carving offset 1,048,576 | Found: 23 ▋
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PROBLEM ═══ -->
+    <section id="problem" class="section dark-section">
+      <div class="container">
+        <div class="section-tag center reveal-up">The Problem Space</div>
+        <h2 class="section-title center reveal-up">Deletion Is An Illusion</h2>
+        <p class="section-sub center reveal-up">
+          Most people believe deleting a file destroys it. The filesystem knows
+          otherwise.
+        </p>
+
+        <div class="problem-flow reveal-up">
+          <div class="flow-step">
+            <div class="flow-icon">📁</div>
+            <div class="flow-label">File Exists</div>
+            <div class="flow-desc">
+              File occupies disk sectors. Directory entry points to its location
+              via inode/MFT record.
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-icon">🗑️</div>
+            <div class="flow-label">Delete Pressed</div>
+            <div class="flow-desc">
+              OS marks the directory entry as "available". The disk sectors
+              remain physically intact.
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step highlight-step">
+            <div class="flow-icon">🔍</div>
+            <div class="flow-label">Recovery Window</div>
+            <div class="flow-desc">
+              Until those sectors are overwritten by new data, the original
+              bytes are readable. TraceCore exploits this window.
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step danger-step">
+            <div class="flow-icon">💾</div>
+            <div class="flow-label">Overwrite</div>
+            <div class="flow-desc">
+              New files eventually claim the freed sectors. Beyond this point,
+              recovery is impossible.
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-cards reveal-up">
+          <div class="insight-card">
+            <div class="insight-num">01</div>
+            <h3>Filesystem Metadata Deletion</h3>
+            <p>
+              When you delete a file, the OS updates a reference table — not the
+              actual data. On NTFS, the MFT record's "in-use" flag is simply
+              toggled from 1 to 0.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-num">02</div>
+            <h3>The Recycle Bin Structure</h3>
+            <p>
+              Windows maintains paired $I / $R files: $I holds UTF-16LE metadata
+              (original path, size, timestamp) while $R contains the actual file
+              data — fully intact.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-num">03</div>
+            <h3>Magic Byte Carving</h3>
+            <p>
+              Every file format begins with a specific byte signature — JPEG
+              starts with <code>0xFF 0xD8 0xFF</code>, PDF with
+              <code>%PDF-</code>. TraceCore scans raw sectors for these headers.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-num">04</div>
+            <h3>What Other Tools Miss</h3>
+            <p>
+              Most GUI recovery tools are opaque black boxes. TraceCore is
+              transparent: every discovery, path, and recovery source is logged
+              and visible to the user.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-tag reveal-up">Architecture Deep Dive</div>
+        <h2 class="section-title reveal-up">How TraceCore Works</h2>
+        <p class="section-sub reveal-up">
+          Two distinct scan modes. Three deletion detection strategies. One
+          read-only pipeline.
+        </p>
+
+        <!-- Mode tabs -->
+        <div class="mode-tabs reveal-up">
+          <button class="mode-tab active" data-mode="quick">
+            ⚡ Quick Scan
+          </button>
+          <button class="mode-tab" data-mode="deep">🔬 Deep Scan</button>
+        </div>
+
+        <div class="mode-content" id="mode-quick">
+          <div class="pipeline">
+            <div class="pipeline-step">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <h4>Drive Enumeration</h4>
+                <p>
+                  TraceCore calls <code>list_drives()</code> which reads
+                  <code>/proc/mounts</code> on Linux, <code>df -k</code> on
+                  macOS, and iterates drive letters on Windows via the Win32
+                  API. Each volume returns path, filesystem type, total/free
+                  bytes.
+                </p>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <h4>Recursive Filesystem Walk</h4>
+                <p>
+                  Using <code>os.walk()</code> with
+                  <code>followlinks=False</code>, TraceCore traverses every
+                  directory. System noise folders (<code>$RECYCLE.BIN</code>,
+                  <code>System Volume Information</code>,
+                  <code>lost+found</code>) are filtered early to avoid infinite
+                  loops and permission errors.
+                </p>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <h4>Active File Indexing</h4>
+                <p>
+                  For every file path, <code>os.stat()</code> retrieves size and
+                  metadata. A <code>RecoveredFile</code> dataclass is created
+                  with <code>FileStatus.ACTIVE</code>, capturing name,
+                  extension, size, and full path. Permission errors are silently
+                  swallowed.
+                </p>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step highlighted">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <h4>Deletion Detection (Platform-Specific)</h4>
+                <p>
+                  After the active scan, a second phase runs OS-specific deleted
+                  file probing:
+                </p>
+                <ul class="step-list">
+                  <li>
+                    <strong>Windows:</strong> Scans all
+                    <code>$RECYCLE.BIN\{SID}\</code> directories. For each
+                    <code>$I</code> file, parses the binary header (8B version +
+                    8B size + 8B FILETIME + variable UTF-16LE path). Matches to
+                    its <code>$R</code> data file.
+                  </li>
+                  <li>
+                    <strong>Windows (Admin):</strong> Attempts raw
+                    <code>$MFT</code> parse — reads 1024-byte records, checks
+                    the in-use flag bit at offset 22, extracts
+                    <code>$FILE_NAME</code> attribute (type 0x30) for filename
+                    and <code>$DATA</code> (type 0x80) for size.
+                  </li>
+                  <li>
+                    <strong>Linux:</strong> Reads
+                    <code>/proc/*/fd</code> symlinks looking for
+                    <code>(deleted)</code> suffix. Also scans XDG Trash:
+                    <code>~/.local/share/Trash/files</code> and per-volume
+                    <code>.Trash-{uid}</code>.
+                  </li>
+                  <li>
+                    <strong>macOS:</strong> Walks <code>~/.Trash</code> and
+                    <code>/Volumes/*/.Trashes/{uid}</code>.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-content hidden" id="mode-deep">
+          <div class="pipeline">
+            <div class="pipeline-step">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <h4>Source Detection</h4>
+                <p>
+                  Deep scan accepts a directory or a raw block device path. If
+                  <code>os.path.isdir()</code> is true, each file is read fully
+                  into memory for carving. Otherwise, the device is opened with
+                  <code>O_RDONLY | O_DIRECT</code> for unbuffered block reads.
+                </p>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <h4>Block-Chunked Reading</h4>
+                <p>
+                  Devices are read in 512 KB chunks with a 64-byte overlap
+                  between consecutive chunks. This prevents signatures that
+                  straddle chunk boundaries from being missed — a subtle but
+                  critical implementation detail.
+                </p>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step highlighted">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <h4>Magic Byte Carving</h4>
+                <p>
+                  21 file signatures are defined — each as a tuple of
+                  <code
+                    >(extension, header_bytes, footer_bytes, description)</code
+                  >. For each signature,
+                  <code>buf.find(header, pos)</code> scans the buffer. When
+                  found:
+                </p>
+                <ul class="step-list">
+                  <li>
+                    If a footer exists (JPEG, PDF, ZIP), scan forward for it to
+                    determine file end.
+                  </li>
+                  <li>
+                    If no footer, use type-specific max sizes (JPG: 20MB, MP4:
+                    4GB, etc.).
+                  </li>
+                  <li>
+                    ZIP variants (DOCX, XLSX, PPTX) are identified by scanning
+                    the first 2KB for internal path markers like
+                    <code>word/</code>, <code>xl/</code>, <code>ppt/</code>.
+                  </li>
+                  <li>
+                    Carved data ≤ 2MB is stored in <code>preview_data</code> for
+                    in-app preview.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <h4>Threading & Stop Control</h4>
+                <p>
+                  The entire scan runs in a <code>QThread</code> subclass
+                  (<code>ScanWorker</code>). A <code>threading.Event</code> stop
+                  flag is checked at each iteration. The UI emits live results
+                  via <code>pyqtSignal</code> — no polling, no blocking the main
+                  thread.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signatures table -->
+        <div class="sig-section reveal-up">
+          <h3 class="subsection-title">File Signature Registry</h3>
+          <p class="body-text">
+            TraceCore maintains 21 file type signatures used during deep scan
+            carving:
+          </p>
+          <div class="sig-grid">
+            <div class="sig-card" data-type="image">
+              <div class="sig-icon">🖼️</div>
+              <div class="sig-type">JPEG</div>
+              <code class="sig-hex">FF D8 FF</code>
+              <div class="sig-footer">Footer: FF D9</div>
+            </div>
+            <div class="sig-card" data-type="image">
+              <div class="sig-icon">🖼️</div>
+              <div class="sig-type">PNG</div>
+              <code class="sig-hex">89 50 4E 47</code>
+              <div class="sig-footer">Footer: IEND</div>
+            </div>
+            <div class="sig-card" data-type="image">
+              <div class="sig-icon">🎞️</div>
+              <div class="sig-type">GIF</div>
+              <code class="sig-hex">47 49 46 38</code>
+              <div class="sig-footer">GIF87a / GIF89a</div>
+            </div>
+            <div class="sig-card" data-type="video">
+              <div class="sig-icon">🎬</div>
+              <div class="sig-type">MP4</div>
+              <code class="sig-hex">00 00 00 18 66 74 79 70</code>
+              <div class="sig-footer">Max: 4 GB</div>
+            </div>
+            <div class="sig-card" data-type="audio">
+              <div class="sig-icon">🎵</div>
+              <div class="sig-type">MP3</div>
+              <code class="sig-hex">FF FB / ID3</code>
+              <div class="sig-footer">Max: 50 MB</div>
+            </div>
+            <div class="sig-card" data-type="doc">
+              <div class="sig-icon">📄</div>
+              <div class="sig-type">PDF</div>
+              <code class="sig-hex">25 50 44 46 2D</code>
+              <div class="sig-footer">Footer: %%EOF</div>
+            </div>
+            <div class="sig-card" data-type="archive">
+              <div class="sig-icon">📦</div>
+              <div class="sig-type">ZIP/DOCX/XLSX</div>
+              <code class="sig-hex">50 4B 03 04</code>
+              <div class="sig-footer">Variant detection</div>
+            </div>
+            <div class="sig-card" data-type="archive">
+              <div class="sig-icon">📦</div>
+              <div class="sig-type">7-Zip</div>
+              <code class="sig-hex">37 7A BC AF</code>
+              <div class="sig-footer">Max: 500 MB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TECH STACK ═══ -->
+    <section id="tech" class="section dark-section">
+      <div class="container">
+        <div class="section-tag center reveal-up">Technology Choices</div>
+        <h2 class="section-title center reveal-up">
+          Every Decision Had a Reason
+        </h2>
+        <p class="section-sub center reveal-up">
+          No technology was chosen by default. Each selection was weighed
+          against alternatives.
+        </p>
+
+        <div class="tech-stack">
+          <div class="tech-card reveal-up" data-delay="0">
+            <div class="tech-header">
+              <div class="tech-logo">🐍</div>
+              <div>
+                <div class="tech-name">Python 3</div>
+                <div class="tech-role">Core Runtime</div>
+              </div>
+            </div>
+            <p class="tech-why">
+              Python's <code>os</code>, <code>struct</code>, and
+              <code>pathlib</code> modules provide direct, low-level access to
+              filesystem metadata and binary data without any FFI overhead. The
+              <code>struct.unpack_from()</code> function is critical for parsing
+              MFT records byte-by-byte.
+            </p>
+            <div class="tech-vs">
+              <div class="vs-label">Alternatives Considered</div>
+              <div class="vs-item rejected">
+                <span>✗</span> C/C++ — Too verbose for rapid iteration on binary
+                parsing logic
+              </div>
+              <div class="vs-item rejected">
+                <span>✗</span> Rust — Steep learning curve, limited GUI
+                ecosystem at time of development
+              </div>
+              <div class="vs-item chosen">
+                <span>✓</span> Python — Rapid development, rich stdlib,
+                cross-platform by default
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-card reveal-up" data-delay="100">
+            <div class="tech-header">
+              <div class="tech-logo">🪟</div>
+              <div>
+                <div class="tech-name">PyQt6</div>
+                <div class="tech-role">GUI Framework</div>
+              </div>
+            </div>
+            <p class="tech-why">
+              PyQt6 provides native Qt6 widgets — actual OS-native rendering
+              rather than drawn-on-screen HTML. <code>QThread</code> with
+              <code>pyqtSignal</code> enables true multi-threaded scanning
+              without blocking the event loop. The stylesheet engine supports
+              CSS-like theming with full control.
+            </p>
+            <div class="tech-vs">
+              <div class="vs-label">Alternatives Considered</div>
+              <div class="vs-item rejected">
+                <span>✗</span> Tkinter — Too limited for table views, progress
+                bars, and theming
+              </div>
+              <div class="vs-item rejected">
+                <span>✗</span> Electron — 300MB+ overhead for a lightweight
+                recovery tool is unacceptable
+              </div>
+              <div class="vs-item rejected">
+                <span>✗</span> wxPython — Less modern API, harder custom styling
+              </div>
+              <div class="vs-item chosen">
+                <span>✓</span> PyQt6 — Native rendering, powerful threading
+                primitives, rich widget set
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-card reveal-up" data-delay="200">
+            <div class="tech-header">
+              <div class="tech-logo">🧵</div>
+              <div>
+                <div class="tech-name">QThread + pyqtSignal</div>
+                <div class="tech-role">Concurrency Model</div>
+              </div>
+            </div>
+            <p class="tech-why">
+              Disk I/O is blocking by nature. Running a scan on the main thread
+              would freeze the UI entirely.
+              <code>ScanWorker(QThread)</code> runs the engine in a background
+              thread. Results are emitted via signals (<code>file_found</code>,
+              <code>progress</code>, <code>finished</code>) and safely delivered
+              to the main thread's slots — no manual mutex required.
+            </p>
+            <div class="tech-vs">
+              <div class="vs-label">Alternatives Considered</div>
+              <div class="vs-item rejected">
+                <span>✗</span> asyncio — Doesn't play well with Qt's event loop
+                without complex bridges
+              </div>
+              <div class="vs-item rejected">
+                <span>✗</span> multiprocessing — IPC overhead, pickle
+                serialization complexity
+              </div>
+              <div class="vs-item chosen">
+                <span>✓</span> QThread — Qt-native, signal-based, zero shared
+                state issues
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-card reveal-up" data-delay="300">
+            <div class="tech-header">
+              <div class="tech-logo">📦</div>
+              <div>
+                <div class="tech-name">PyInstaller</div>
+                <div class="tech-role">Packaging & Distribution</div>
+              </div>
+            </div>
+            <p class="tech-why">
+              PyInstaller bundles the entire Python interpreter, all
+              dependencies, and the application into a single executable. The
+              <code>TraceCore.spec</code> file gives fine-grained control over
+              what gets included. The result: a zero-dependency binary users can
+              run without installing Python.
+            </p>
+            <div class="tech-vs">
+              <div class="vs-label">Alternatives Considered</div>
+              <div class="vs-item rejected">
+                <span>✗</span> cx_Freeze — More complex configuration, less
+                community support
+              </div>
+              <div class="vs-item rejected">
+                <span>✗</span> Nuitka — Compilation is slow; adds complexity
+                during active development
+              </div>
+              <div class="vs-item chosen">
+                <span>✓</span> PyInstaller — Battle-tested, spec file control,
+                cross-platform builds
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-card reveal-up" data-delay="400">
+            <div class="tech-header">
+              <div class="tech-logo">🗂️</div>
+              <div>
+                <div class="tech-name">os + struct + pathlib</div>
+                <div class="tech-role">Low-Level I/O</div>
+              </div>
+            </div>
+            <p class="tech-why">
+              <code>struct.unpack_from(format, buffer, offset)</code> parses
+              binary data at byte-level precision — essential for reading MFT
+              records and Recycle Bin $I files. <code>os.open()</code> with
+              <code>O_RDONLY | O_DIRECT</code> provides unbuffered raw device
+              access on Linux, bypassing the page cache for accurate sector
+              reads.
+            </p>
+            <div class="tech-vs">
+              <div class="vs-label">Why No Third-Party Libraries?</div>
+              <div class="vs-item rejected">
+                <span>✗</span> libdiskdev — External dependency, license
+                concerns, cross-platform friction
+              </div>
+              <div class="vs-item chosen">
+                <span>✓</span> stdlib only — Zero dependencies for the core
+                engine, maximum portability
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-card reveal-up" data-delay="500">
+            <div class="tech-header">
+              <div class="tech-logo">💾</div>
+              <div>
+                <div class="tech-name">Desktop-First Architecture</div>
+                <div class="tech-role">Deployment Decision</div>
+              </div>
+            </div>
+            <p class="tech-why">
+              Data recovery inherently requires direct hardware access — reading
+              raw device bytes, accessing OS-level metadata, querying
+              <code>/proc</code> and registry entries. A web application cannot
+              do any of this. Local deployment also means zero network
+              dependency, zero latency, and full user data privacy.
+            </p>
+            <div class="tech-vs">
+              <div class="vs-label">Why Not a Web App?</div>
+              <div class="vs-item rejected">
+                <span>✗</span> Browser sandbox — No raw disk access, no OS
+                metadata, no filesystem walks
+              </div>
+              <div class="vs-item rejected">
+                <span>✗</span> Web server — Data recovery through HTTP is both
+                insecure and technically impossible
+              </div>
+              <div class="vs-item chosen">
+                <span>✓</span> Native desktop — Direct hardware access, OS
+                integration, offline operation
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ JOURNEY ═══ -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-tag reveal-up">Development Chronicle</div>
+        <h2 class="section-title reveal-up">The Engineering Journey</h2>
+        <p class="section-sub reveal-up">
+          From a single curiosity to a production-grade recovery tool — every
+          iteration, failure, and breakthrough.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item reveal-up" data-delay="0">
+            <div class="timeline-marker">◈</div>
+            <div class="timeline-content">
+              <div class="timeline-tag">Phase 1</div>
+              <h3>The Initial Question</h3>
+              <p>
+                It started with a curiosity: when you press Delete, what
+                actually happens? Digging into filesystem internals revealed
+                that deletion is deceptively shallow — the OS only updates a
+                directory entry pointer, leaving the data physically intact on
+                disk.
+              </p>
+              <div class="timeline-code">
+                <code
+                  ># First prototype — naive filesystem walk<br />
+                  for root, dirs, files in os.walk(path):<br />
+                  &nbsp;&nbsp;for f in files:<br />
+                  &nbsp;&nbsp;&nbsp;&nbsp;print(os.path.join(root, f)) # That's
+                  it. Just listing.</code
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" data-delay="100">
+            <div class="timeline-marker warn">⚠</div>
+            <div class="timeline-content">
+              <div class="timeline-tag error-tag">Failure</div>
+              <h3>The Tkinter Dead End</h3>
+              <p>
+                The first UI was built with Tkinter. It worked, technically —
+                but the table widget was painfully limited (no per-row
+                checkboxes without hacks), theming was near-impossible, and
+                threading with Tkinter required <code>after()</code> polling
+                instead of real signals. The UI felt like 1995.
+              </p>
+              <p>
+                The lesson: UI framework choice is an architectural decision,
+                not a cosmetic one. Switched to PyQt6 and rebuilt from scratch.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" data-delay="200">
+            <div class="timeline-marker">◈</div>
+            <div class="timeline-content">
+              <div class="timeline-tag">Phase 2</div>
+              <h3>Cracking the Recycle Bin</h3>
+              <p>
+                The Windows Recycle Bin turned out to be deceptively structured.
+                Every deleted file has two hidden files in
+                <code>C:\$RECYCLE.BIN\{SID}\</code>:
+              </p>
+              <ul class="journey-list">
+                <li>
+                  <strong>$I file:</strong> Binary metadata — 8-byte version,
+                  8-byte original size, 8-byte FILETIME (Windows epoch), then
+                  variable-length UTF-16LE original path.
+                </li>
+                <li>
+                  <strong>$R file:</strong> The actual file data. Still fully
+                  intact. Just waiting.
+                </li>
+              </ul>
+              <p>
+                Parsing the $I file's binary structure with
+                <code>struct.unpack_from("&lt;q", data, 8)</code> to extract
+                file size, and decoding the UTF-16LE path — that was the moment
+                TraceCore stopped being a filesystem walker and became a real
+                recovery tool.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" data-delay="300">
+            <div class="timeline-marker warn">⚠</div>
+            <div class="timeline-content">
+              <div class="timeline-tag error-tag">Hard Problem</div>
+              <h3>Permission Hell</h3>
+              <p>
+                $MFT reading, raw device access, and even some
+                <code>$RECYCLE.BIN</code> directories require elevated
+                privileges. The initial approach was to crash loudly. The
+                refined approach: wrap every low-level access in
+                <code>try/except (PermissionError, OSError)</code> and degrade
+                gracefully — log the limitation, move on, and surface a clear
+                message to the user.
+              </p>
+              <p>
+                The UI now shows "Needs admin" context where relevant, and the
+                engine never crashes on permission denied.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" data-delay="400">
+            <div class="timeline-marker">◈</div>
+            <div class="timeline-content">
+              <div class="timeline-tag">Phase 3</div>
+              <h3>Building the Deep Scan Engine</h3>
+              <p>
+                Quick scan only finds files the filesystem still remembers. Deep
+                scan was the hard part: reading raw bytes and carving file
+                structures out of potentially corrupted, fragmented data.
+              </p>
+              <p>
+                The critical insight: the 64-byte overlap between read chunks.
+                Without it, a JPEG header split across chunk boundaries would
+                never be detected. This single line prevented the most common
+                false-negative in file carving implementations.
+              </p>
+              <div class="timeline-code">
+                <code
+                  ># The overlap trick — prevents cross-boundary misses<br />
+                  prev_tail = b""<br />
+                  overlap = 64<br />
+                  while chunk := f.read(block_size):<br />
+                  &nbsp;&nbsp;buf = prev_tail + chunk<br />
+                  &nbsp;&nbsp;carve(buf, base_offset - overlap)<br />
+                  &nbsp;&nbsp;prev_tail = chunk[-overlap:]</code
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" data-delay="500">
+            <div class="timeline-marker warn">⚠</div>
+            <div class="timeline-content">
+              <div class="timeline-tag error-tag">Debugging</div>
+              <h3>ZIP Variants Are All the Same Signature</h3>
+              <p>
+                DOCX, XLSX, PPTX, and ZIP archives all share the same magic
+                bytes: <code>50 4B 03 04</code>. The deep scanner was returning
+                every Office document as "ZIP Archive."
+              </p>
+              <p>
+                Solution: after detecting a PK header, scan the first 2048 bytes
+                for internal directory markers — <code>word/</code> means DOCX,
+                <code>xl/</code> means XLSX, <code>ppt/</code> means PPTX. This
+                variant detection pass is now embedded in
+                <code>_identify_zip_variant()</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" data-delay="600">
+            <div class="timeline-marker">◈</div>
+            <div class="timeline-content">
+              <div class="timeline-tag">Phase 4</div>
+              <h3>MFT Parsing — The Admin Mode</h3>
+              <p>
+                On Windows with admin rights, TraceCore can open
+                <code>C:\$MFT</code> directly and parse NTFS Master File Table
+                records. Each record is exactly 1024 bytes. The in-use flag sits
+                at offset 22 (2 bytes, little-endian). When cleared, the entry
+                represents a deleted file.
+              </p>
+              <p>
+                Extracting the filename requires walking the attribute list,
+                finding the <code>$FILE_NAME</code> attribute (type 0x30), and
+                decoding the UTF-16LE name from the attribute's content area. It
+                took multiple iterations of offset arithmetic to get this right.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" data-delay="700">
+            <div class="timeline-marker success">✓</div>
+            <div class="timeline-content">
+              <div class="timeline-tag success-tag">Shipped</div>
+              <h3>v2.0 — Production Ready</h3>
+              <p>
+                After several months of iteration, TraceCore v2.0 ships with:
+                Quick Scan + Deep Scan, cross-platform support
+                (Windows/Linux/macOS), live results streaming, in-app image and
+                text preview, CSV/JSON/HTML export, and full PyInstaller
+                packaging. The UI is themeable with a custom Qt stylesheet
+                system.
+              </p>
+              <div class="tag-cloud">
+                <span class="tag success-tag-pill">Quick Scan</span>
+                <span class="tag success-tag-pill">Deep Scan</span>
+                <span class="tag success-tag-pill">MFT Parser</span>
+                <span class="tag success-tag-pill">File Carving</span>
+                <span class="tag success-tag-pill">Cross-Platform</span>
+                <span class="tag success-tag-pill">Export Reports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ENGINEERING DECISIONS ═══ -->
+    <section id="decisions" class="section dark-section">
+      <div class="container">
+        <div class="section-tag center reveal-up">Architecture Principles</div>
+        <h2 class="section-title center reveal-up">
+          Key Engineering Decisions
+        </h2>
+
+        <div class="decisions-grid">
+          <div class="decision-card reveal-up">
+            <div class="decision-icon">🔄</div>
+            <h3>Recursive Walk vs. Indexed Scanning</h3>
+            <p>
+              <strong>Chosen:</strong> Recursive walk via
+              <code>os.walk()</code>.
+            </p>
+            <p>
+              An indexed approach (pre-building a complete file list before
+              scanning) would require holding potentially millions of paths in
+              memory. The recursive walk trades memory for a slightly more
+              complex progress tracking — but keeps memory usage bounded
+              regardless of volume size.
+            </p>
+          </div>
+          <div class="decision-card reveal-up" data-delay="100">
+            <div class="decision-icon">🔒</div>
+            <h3>Read-Only Source Access</h3>
+            <p>
+              <strong>Principle:</strong> Never write to the source being
+              scanned.
+            </p>
+            <p>
+              All disk access uses <code>O_RDONLY</code> flags. Recovery copies
+              go to a user-specified destination. This ensures the recovery
+              operation itself doesn't overwrite the sectors you're trying to
+              read — a fatal mistake made by amateur recovery tools.
+            </p>
+          </div>
+          <div class="decision-card reveal-up" data-delay="200">
+            <div class="decision-icon">⚡</div>
+            <h3>Live Streaming Results</h3>
+            <p>
+              <strong>Chosen:</strong> Emit results as they're found, not after
+              scan completion.
+            </p>
+            <p>
+              A scan of a 1TB drive might take 10+ minutes. Waiting until
+              completion to show any results would feel broken.
+              <code>pyqtSignal(object)</code> emitting each
+              <code>RecoveredFile</code> as discovered keeps the UI alive and
+              gives immediate feedback.
+            </p>
+          </div>
+          <div class="decision-card reveal-up" data-delay="300">
+            <div class="decision-icon">📊</div>
+            <h3>Stateful ScanStats Object</h3>
+            <p>
+              <strong>Pattern:</strong> Dedicated stats accumulator, not derived
+              from the result list.
+            </p>
+            <p>
+              Rather than computing statistics by iterating the result list
+              post-scan, <code>ScanStats.add(rf)</code> is called for every file
+              found. This keeps the stats tab always up-to-date and avoids an
+              O(n) traversal when building the statistics view.
+            </p>
+          </div>
+          <div class="decision-card reveal-up" data-delay="400">
+            <div class="decision-icon">🪟</div>
+            <h3>Dataclass for RecoveredFile</h3>
+            <p>
+              <strong>Pattern:</strong> Typed, immutable-by-convention data
+              structure.
+            </p>
+            <p>
+              <code>@dataclass</code> provides <code>__repr__</code>, type
+              hints, and clean construction without boilerplate.
+              <code>preview_data: Optional[bytes]</code> holds carved image data
+              in-memory for files ≤ 2MB, enabling instant preview without
+              re-reading the disk.
+            </p>
+          </div>
+          <div class="decision-card reveal-up" data-delay="500">
+            <div class="decision-icon">🎯</div>
+            <h3>Graceful Degradation</h3>
+            <p><strong>Principle:</strong> Never crash, always explain.</p>
+            <p>
+              Every privilege-sensitive operation (MFT access, raw device open,
+              $RECYCLE.BIN traversal) catches <code>PermissionError</code> and
+              <code>OSError</code> silently. The engine logs the skip and
+              continues. The UI surfaces relevant context ("Run as admin for
+              deeper MFT scan").
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SHOWCASE ═══ -->
+    <section id="showcase" class="section">
+      <div class="container">
+        <div class="section-tag reveal-up">Interactive Demo</div>
+        <h2 class="section-title reveal-up">See It In Action</h2>
+        <p class="section-sub reveal-up">
+          Simulated scan output demonstrating TraceCore's recovery pipeline in
+          real-time.
+        </p>
+
+        <div class="showcase-wrapper reveal-up">
+          <div class="app-mockup">
+            <div class="app-titlebar">
+              <div class="titlebar-controls">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="app-title">TraceCore – Data Recovery</div>
+              <div class="titlebar-actions">
+                <span class="action-btn">Export ▾</span>
+                <span class="action-btn">ℹ</span>
+              </div>
+            </div>
+            <div class="app-body">
+              <div class="app-sidebar">
+                <div class="sidebar-section">SCAN MODE</div>
+                <div class="sidebar-btn active-btn">⚡ Quick Scan</div>
+                <div class="sidebar-btn">🔬 Deep Scan</div>
+                <div class="sidebar-section" style="margin-top: 16px">
+                  SOURCE
+                </div>
+                <div class="sidebar-src">C:\ — Drive C:</div>
+                <div class="sidebar-section" style="margin-top: 16px">
+                  SHOW FILES
+                </div>
+                <div class="sidebar-check">☑ Active (on disk)</div>
+                <div class="sidebar-check checked">☑ Removed (deleted)</div>
+                <div class="sidebar-check checked">☑ Erased (formatted)</div>
+                <div class="sidebar-start" id="demo-start-btn">
+                  ▶ Start Scan
+                </div>
+              </div>
+              <div class="app-main">
+                <div class="scan-header">
+                  <div class="scan-title-row">
+                    <span class="scan-title-text">Quick Scan · C:\</span>
+                    <span class="scan-status-badge" id="scan-badge">Ready</span>
+                  </div>
+                  <div class="scan-progress-bar">
+                    <div
+                      class="scan-progress-fill"
+                      id="scan-progress"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <div class="scan-status-text" id="scan-status-text">
+                    Select a drive and press Start Scan
+                  </div>
+                </div>
+                <div class="scan-stats-row">
+                  <div class="scan-stat">
+                    <div class="scan-stat-val" id="stat-found">0</div>
+                    <div class="scan-stat-label">Files Found</div>
+                  </div>
+                  <div class="scan-stat">
+                    <div class="scan-stat-val" id="stat-scanned">0 B</div>
+                    <div class="scan-stat-label">Scanned</div>
+                  </div>
+                  <div class="scan-stat">
+                    <div class="scan-stat-val" id="stat-speed">—</div>
+                    <div class="scan-stat-label">Speed</div>
+                  </div>
+                  <div class="scan-stat">
+                    <div class="scan-stat-val" id="stat-time">0s</div>
+                    <div class="scan-stat-label">Elapsed</div>
+                  </div>
+                </div>
+                <div class="results-table-header">
+                  <span>Name</span>
+                  <span>Type</span>
+                  <span>Size</span>
+                  <span>Status</span>
+                </div>
+                <div class="results-list" id="demo-results">
+                  <div class="results-empty">
+                    Run a scan to see results here
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recovery Stats Animation -->
+        <div class="recovery-stats reveal-up">
+          <h3 class="subsection-title">Recovery Statistics</h3>
+          <div class="stat-bars">
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">JPEG Images</div>
+              <div class="stat-bar-track">
+                <div
+                  class="stat-bar-fill"
+                  style="--width: 82%; --color: #fe7743"
+                ></div>
+              </div>
+              <div class="stat-bar-val">82%</div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">PDF Documents</div>
+              <div class="stat-bar-track">
+                <div
+                  class="stat-bar-fill"
+                  style="--width: 71%; --color: #fe7743"
+                ></div>
+              </div>
+              <div class="stat-bar-val">71%</div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">MP4 Videos</div>
+              <div class="stat-bar-track">
+                <div
+                  class="stat-bar-fill"
+                  style="--width: 65%; --color: #fe7743"
+                ></div>
+              </div>
+              <div class="stat-bar-val">65%</div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">ZIP Archives</div>
+              <div class="stat-bar-track">
+                <div
+                  class="stat-bar-fill"
+                  style="--width: 58%; --color: #fe7743"
+                ></div>
+              </div>
+              <div class="stat-bar-val">58%</div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">DOCX / XLSX</div>
+              <div class="stat-bar-track">
+                <div
+                  class="stat-bar-fill"
+                  style="--width: 74%; --color: #fe7743"
+                ></div>
+              </div>
+              <div class="stat-bar-val">74%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FUTURE ═══ -->
+    <section id="future" class="section dark-section">
+      <div class="container">
+        <div class="section-tag center reveal-up">Roadmap</div>
+        <h2 class="section-title center reveal-up">What's Coming Next</h2>
+        <p class="section-sub center reveal-up">
+          TraceCore v2 is the foundation. Here's where the engineering goes from
+          here.
+        </p>
+        <div class="future-grid">
+          <div class="future-card reveal-up" data-delay="0">
+            <div class="future-icon">🧬</div>
+            <h3>Signature-Based Recovery v2</h3>
+            <p>
+              Extend the signature registry with entropy analysis — detecting
+              encrypted files, compressed archives, and proprietary formats by
+              their byte distribution patterns rather than fixed headers.
+            </p>
+            <span class="future-badge">Planned</span>
+          </div>
+          <div class="future-card reveal-up" data-delay="100">
+            <div class="future-icon">💿</div>
+            <h3>Disk Image Support</h3>
+            <p>
+              Accept .dd, .img, and .iso disk image files as scan sources. This
+              allows users to create a forensic image of a failing drive first,
+              then recover from the stable copy — standard forensics practice.
+            </p>
+            <span class="future-badge">Planned</span>
+          </div>
+          <div class="future-card reveal-up" data-delay="200">
+            <div class="future-icon">📊</div>
+            <h3>Recovery Confidence Scoring</h3>
+            <p>
+              Each recovered file gets a confidence score (0–100%) based on
+              header validity, footer presence, file size plausibility, and
+              internal structure checks. Helps users prioritize which files to
+              attempt restoring.
+            </p>
+            <span class="future-badge in-progress">In Research</span>
+          </div>
+          <div class="future-card reveal-up" data-delay="300">
+            <div class="future-icon">🔐</div>
+            <h3>Encrypted Recovery</h3>
+            <p>
+              Detection of encrypted file containers (BitLocker, VeraCrypt) and
+              metadata-level recovery even when content cannot be decrypted —
+              restoring filename history and structure information.
+            </p>
+            <span class="future-badge">Planned</span>
+          </div>
+          <div class="future-card reveal-up" data-delay="400">
+            <div class="future-icon">🌐</div>
+            <h3>Extended Platform Support</h3>
+            <p>
+              Dedicated APFS (macOS) journal analysis and ext4 journal recovery
+              for Linux. Each filesystem has unique deletion semantics that
+              require custom parsing logic beyond the current generic approach.
+            </p>
+            <span class="future-badge">Planned</span>
+          </div>
+          <div class="future-card reveal-up" data-delay="500">
+            <div class="future-icon">🧠</div>
+            <h3>Smarter UI Engine</h3>
+            <p>
+              Migrate the rendering-heavy results table to a virtual/lazy model
+              using <code>QAbstractTableModel</code> — enabling display of
+              millions of results without memory overhead. Current limit of
+              8,000 live-table rows is a UX constraint, not a technical one.
+            </p>
+            <span class="future-badge in-progress">In Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ DOWNLOAD ═══ -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="download-hero reveal-up">
+          <div class="download-text">
+            <div class="section-tag">Open Source</div>
+            <h2 class="section-title">Get TraceCore</h2>
+            <p class="body-text">
+              TraceCore is free and open source. The source code is fully
+              readable — no obfuscation, no hidden logic. Every recovery
+              mechanism documented in this page is visible in the codebase.
+            </p>
+            <div class="version-info">
+              <div class="version-badge">v2.0</div>
+              <div class="version-details">
+                <div class="version-name">Stable Release</div>
+                <div class="version-date">
+                  PyQt6 · Python 3.10+ · Windows / Linux / macOS
+                </div>
+              </div>
+            </div>
+            <div class="download-actions">
+              <a
+                href="https://github.com/Hars-h123/TraceCore"
+                target="_blank"
+                class="btn-primary"
+              >
+                <span>⟨/⟩</span> View on GitHub
+              </a>
+              <a href="#" class="btn-ghost"> 📦 Download Binary </a>
+            </div>
+          </div>
+          <div class="changelog reveal-right">
+            <div class="changelog-header">
+              <span class="changelog-title">Changelog</span>
+              <span class="changelog-version">v2.0.0</span>
+            </div>
+            <div class="changelog-list">
+              <div class="changelog-item">
+                <span class="cl-icon add">+</span>
+                <span>Deep scan mode with raw byte carving</span>
+              </div>
+              <div class="changelog-item">
+                <span class="cl-icon add">+</span>
+                <span>Windows $MFT parser (admin mode)</span>
+              </div>
+              <div class="changelog-item">
+                <span class="cl-icon add">+</span>
+                <span>In-app image and text preview panel</span>
+              </div>
+              <div class="changelog-item">
+                <span class="cl-icon add">+</span>
+                <span>CSV / JSON / HTML export</span>
+              </div>
+              <div class="changelog-item">
+                <span class="cl-icon add">+</span>
+                <span>Linux Trash + /proc/fd detection</span>
+              </div>
+              <div class="changelog-item">
+                <span class="cl-icon add">+</span>
+                <span>macOS .Trash and .Trashes support</span>
+              </div>
+              <div class="changelog-item">
+                <span class="cl-icon add">+</span>
+                <span>ZIP variant detection (DOCX/XLSX/PPTX)</span>
+              </div>
+              <div class="changelog-item">
+                <span class="cl-icon fix">~</span>
+                <span>Improved permission error handling</span>
+              </div>
+              <div class="changelog-item">
+                <span class="cl-icon fix">~</span>
+                <span>Chunk-boundary overlap for deep scan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="logo-icon">◈</span>
+            <span class="footer-name">TraceCore</span>
+            <span class="footer-tagline"
+              >Data Recovery · Built From Curiosity</span
+            >
+          </div>
+          <div class="footer-links">
+            <a href="#how-it-works">Architecture</a>
+            <a href="#tech">Tech Stack</a>
+            <a href="#journey">Journey</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+          </div>
+          <div class="footer-note">
+            Built with Python, PyQt6, and a lot of patience with NTFS internals.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
